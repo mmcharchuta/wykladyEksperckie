@@ -1,0 +1,68 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{cite}
+
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+\setstretch{1.5}
+
+\title{Projektowanie białek wspomagane sztuczną inteligencją w kontekście analizy dużych danych biologicznych}
+\author{Mikołaj Mieszko Charchuta}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section*{Wprowadzenie}
+Najbardziej spodobał mi się wykład “When AI meets bioinformatics in biology - Decoding the Dark
+Genome” professora Alexandre'a Paschoala poświęcony analizie dużych danych biologicznych. Spośród podjętych tematów, ten dotyczący projektowania białek przy użyciu sztucznej inteligencji, rozwinięty w dyskusji z grupą szczególnie wyróżnił się jako istota tego, dokąd zmierza współczesna biologia obliczeniowa. W niniejszym eseju pragnę przedstawić ten temat w szerszej perspektywie całego cyklu wykładów, pokazując, jak różne wątki analityczne i metodologiczne zbiegają się w jednym z najbardziej obiecujących zastosowań AI w naukach biologicznych. Temat podejmuję również ze względu na osobiste zainteresowania zawodowe - pracuję jako bioinfomatyk w projekcie związanym z badaniami i rozwojem biopestycydowych toksyn peptydowych.
+
+Esej piszę po polsku - by odwyc od myślenia o nauce tylko po angielsku. Ze względu na współprace z niemieckojęzycznymi badaczami (najważniejsza dla moich badań bakteria swą nazwę zawdzięcza Turyndze) pracuję też nad swoją niemczyzną, stąd napisałem też drugą wersję eseju - w tym języku.
+
+\section*{Projektowanie białek jako osiągnięcie biologii obliczeniowej}
+
+Projektowanie białek \textit{de novo} - czyli tworzenie zupełnie nowych struktur białkowych o zadanych właściwościach - przez długi czas pozostawało w sferze marzeń biologów strukturalnych. Problem ten jest niezwykle złożony: białko składające się z zaledwie 100 aminokwasów może teoretycznie przyjąć $20^{100}$ różnych sekwencji, a każda z tych sekwencji może składać się w niepoliczalną liczbę konformacji przestrzennych. Tradycyjne metody, oparte na ewolucji kierowanej czy racjonalnym projektowaniu, były czasochłonne i często kończyły się (kosztownym) niepowodzeniem.
+
+Rewolucja nastąpiła wraz z rozwojem głębokich sieci neuronowych i dostępem do ogromnych zbiorów danych strukturalnych. Narzędzia takie jak AlphaFold2, RoseTTAFold, czy nowsze modele generatywne (w tym difuzyjne modele białkowe) zmieniły paradygmat: zamiast pracować na ślepo, możemy teraz \textit{obliczać} struktury białek z niespotykaną dotąd dokładnością. Co więcej, możemy projektować białka o całkowicie nowych funkcjach - od enzymów katalizujących niestandardowe reakcje chemiczne, przez nanocząsteczki służące jako nośniki leków, po białka atakujące specyficzne patogeny.
+
+\section*{Kontekst całego cyklu wykładowego}
+
+Aby w pełni docenić znaczenie projektowania białek wspomaganego AI, należy umiejscowić je w kontekście innych wykładów z serii:
+
+\textbf{Wpływ zmian środowiskowych na ewolucję genomu} (Wykład 3) stanowi biologiczne \textit{clue} dla zrozumienia, dlaczego białka są tym, czym są. Ewolucja genomów w odpowiedzi na presję selekcyjną pokazuje, jak natura „projektuje" białka poprzez mutacje i selekcję. Analiza dużych zbiorów genomicznych pozwala nam śledzić te zmiany w czasie i przestrzeni, identyfikując wzorce adaptacyjne. Projektowanie białek AI jest w pewnym sensie próbą skompresowania miliardów lat ewolucji do miesięcy czy nawet dni pracy obliczeniowej - wykorzystujemy wzorce wyuczone z natury, by tworzyć coś, czego natura jeszcze nie stworzyła.
+
+Tematy kluczowe dla projektowania białek:
+
+\begin{itemize}
+    \item \textbf{Dane treningowe}: Skala ich dostępności zwiększa szanse udanego projektu.
+    
+    \item \textbf{Walidacja i interpretacja}: Po wygenerowaniu nowego projektu białka, potrzebujemy narzędzi do predykcji jego właściwości (stabilność termodynamiczna, rozpuszczalność, immunogenność). Tutaj pomagają metody uczenia maszynowego trenowane na dużych zbiorach danych biochemicznych.
+    
+    \item \textbf{Optymalizacja multi-obiektywna}: Projektowanie białka to nie tylko znajdowanie jednej „dobrej" struktury, ale eksploracja przestrzeni projektowej z wieloma, często sprzecznymi celami. Techniki takie jak algorytmy ewolucyjne, bayesowska optymalizacja czy reinforcement learning są tu nieocenione.
+\end{itemize}
+
+\section*{Wyzwania i perspektywy}
+
+Mimo sukcesów, projektowanie białek wspomagane AI wciąż stoi przed wieloma wyzwaniami. Modele AI nie zawsze uchwycają subtelne interakcje między białkami a ich środowiskiem komórkowym. Co równie ważne, projektowane białka muszą być nie tylko funkcjonalne, ale także stabilne, nietoksyczne i możliwe do wyprodukowania w danych systemach ekspresyjnych.
+
+Jednak kierunek rozwoju jest jasny. W miarę jak zbieramy więcej danych eksperymentalnych (w tym z cryo-EM czy nanopore'a), modele stają się coraz bardziej wyrafinowane, możliwości projektowania rosną wykładniczo. Już teraz widzimy zastosowania w medycynie (projektowanie przeciwciał i szczepionek), biotechnologii (enzymy przemysłowe) i materiałoznawstwie.
+
+\section*{Podsumowanie}
+
+Projektowanie białek wspomagane sztuczną inteligencją jest nie tylko jednym z wykładów w ramach serii o analizie dużych danych biologicznych - jest ukoronowaniem wielu wątków, które przewijają się przez cały cykl. W projektach badawczychtakich jak HGP o którym wspominał prof. w swoim wykładzie przechodzimy zrozumienia ewolucji genomów, przez metody analizy danych omicznych, po zaawansowane algorytmy uczenia maszynowego - wszystkie te elementy w tym jednym, fascynującym zastosowaniu. 
+
+Jako uczestnicy tej rewolucji jesteśmy świadkami momentu, w którym granica między biologią a inżynierią się zaciera.
+
+\end{document}
