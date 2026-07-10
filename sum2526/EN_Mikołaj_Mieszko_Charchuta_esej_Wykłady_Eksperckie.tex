@@ -1,0 +1,61 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{cite}
+
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+\setstretch{1.5}
+
+\title{Repeats That Matter: Rigour and Relationships from Two Expert Lectures}
+\author{Mikołaj Mieszko Charchuta}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section*{Introduction}
+
+\textit{(This English version is a personal reference translation; the essay was submitted in Polish and German, as explained below.)}
+
+This semester's Expert Lectures series was thinner than last winter's: only four talks actually took place (three streamed online, one delivered in person), and a fifth was cancelled due to a clash with practical classes. Still, two of the four left a lasting impression on me, for very different reasons. Martin C. Frith's (University of Tokyo) lecture, \textit{„Finding relationships between genetic sequences”}, opened with a warning about \textit{„cargo cult science”} - and, shortly after the talk, the professor himself gave me an almost live demonstration of exactly that phenomenon. Maria Anisimova's (ZHAW, Zurich) lecture on tandem repeats in proteins, on the other hand, became - without either of us planning it - the start of a correspondence that outlasted the semester itself. The two lectures share more than coincidence: both are, at bottom, about repeats - interspersed repeats that must be correctly masked before an alignment can be trusted, and tandem repeats that turn out to be a still-underappreciated engine of protein evolution. In this essay I want to follow both threads: what I learned about scientific rigour from Frith's lecture (and from arguing with him about it), and what I learned about the value of this course beyond its content, by following up on Anisimova's lecture by e-mail. As last semester, I write this essay in German - to keep practicing a language I use daily with Central European colleagues - and in Polish, my native language; this English version serves purely as a personal point of reference. Since my last essay, my base has also changed: I now spend part of the year working in Vienna, while still finishing my studies in Poznań.
+
+\section*{Part 1: Martin Frith - Cargo Cult Science and tantan}
+
+Frith began not with biology but with epistemology: critical thinking, not automatically believing what you are told, and a pro-science attitude as the foundation for everything that followed. He warned against \textit{„cargo cult science”} - a term coined by Richard Feynman for research that looks like science from the outside but lacks its substance, most often because someone uncritically copies a popular method without checking whether it even fits their problem. He illustrated this with several recent examples from single-cell genomics - most memorably Chari and Pachter's 2023 paper \textit{„The Specious Art of Single-Cell Genomics”} - showing how uncritically applied dimensionality reduction (t-SNE, UMAP) can arrange data into striking but misleading shapes. He generalized this into a „root problem”: a method gets used because it is popular, not because it is right - „popular because it's popular”. He also advised minimizing jargon, since it forces clear thinking, while an excess of it can itself be a symptom of cargo cult - going so far as to suggest retiring the word „epigenetics” as an example.
+
+Only then did he turn to the substance: how do we even establish that two sequences are related? An alignment is only meaningful once we understand how sequences mutate and evolve - substitutions, insertions, deletions, complex rearrangements, template switching, homologous recombination. Interspersed repeats are especially dangerous for alignments: they can produce long, impressive-looking matches between sequences that share no real common ancestry at that site. This is why masking sequences before comparing them is standard practice - and exactly where \href{https://www.repeatmasker.org/dev/RepeatModeler/}{RepeatModeler+RepeatMasker} (which screens a genome against a library of repeat families) comes in, alongside Frith's own tool, \href{https://gitlab.com/mcfrith/tantan}{tantan}.
+
+After the lecture, I asked him directly why he considers tantan preferable to the RepeatModeler+RepeatMasker pipeline that is the de facto standard in most annotation workflows I know. His on-the-spot answer was short: RepeatModeler was built to detect and classify transposable elements, not to mask repeats. I pushed back - half in jest - that this sounded exactly like the kind of unsupported appeal to authority his own lecture had just warned us against: a claim presented as an explanation. He laughed, admitted it wasn't a great answer for a five-minute conversation, and pointed me to his 2011 paper instead.
+
+Reading it did change my mind - not about which tool is „better” (that framing turns out to be the wrong question), but about why the two are not interchangeable. RepeatModeler is a discovery tool: given a genome, it builds a library of consensus repeat/transposable-element families, and RepeatMasker then screens a genome against that library (or against Repbase) to annotate which specific element - which LINE, SINE, LTR, or DNA transposon family - occupies which position. This is fundamentally a classification and annotation task, requiring a library of known consensuses, and it is very good at telling a biologist what mobile element sits where and roughly how old it is. Tantan asks a narrower but, for sequence comparison, more relevant question: is this stretch of DNA or protein so locally self-similar that any alignment computed across it would be a statistical artefact rather than genuine homology? Frith models this with a hidden Markov model inspired by the strand-slippage mechanism by which simple and tandem repeats actually arise during DNA replication, scanning a whole range of periods (1-100 bp) and computing, base by base, the posterior probability of being repetitive - with no family library required. Crucially, he tested this with a control that RepeatMasker-style pipelines are not usually subjected to: aligning a genome to its own reversed sequence, where by construction no true homology exists at all. Under that test, tantan-masked sequences produced no more matches than expected by chance, while sequences masked with library- or heuristic-based methods - even in AT-rich genomes like \textit{Plasmodium} or \textit{Dictyostelium}, where 30-47\% of the genome was already masked - still leaked hundreds of strong, entirely spurious alignments.
+
+Both tools can therefore be right at once, because they answer different questions: RepeatModeler+RepeatMasker for annotating and evolutionarily interpreting specific transposable-element families; tantan as a purpose-built, library-free pre-processing step for anyone who, like Frith, cares primarily about not fooling themselves during a homology search. What I find most satisfying, though, is the shape of the resolution itself: I applied to Frith's own answer exactly the scepticism he had spent the first half of his lecture teaching - do not automatically believe what you are told, go check the primary source - and it held up. That, I think, is the precise opposite of cargo cult science, and a small, fittingly self-referential proof that the lecture worked.
+
+\section*{Part 2: Maria Anisimova - Tandem Repeats and a Correspondence}
+
+Where Frith's talk was largely about the repeats that stand in the way of finding real relationships, Maria Anisimova's lecture, \textit{„Mutation and selection on tandem repeats promote genetic and phenotype diversity across species”}, was about repeats as a source of relationship and diversity in their own right. Tandem repeats (TRs) - short motifs repeated one after another - turn out to be extraordinarily common: over 60\% of the human proteome contains them, and homorepeats are especially frequent across eukaryotes and viruses. Because TRs mutate mainly through replication slippage, gaining or losing whole repeat units rather than single bases, they evolve far faster than point mutations - short tandem repeats (STRs, 1-6 bp motifs, also known as microsatellites) mutate more than 40,000 times faster - making them an unusually rich, fast-moving substrate for evolution, whether by fine-tuning gene expression (as with expression-STRs, or eSTRs, which Anisimova's group linked to gene-expression changes in colorectal cancer using TCGA data, and later formalized in their tool ConSTRain for STR genotyping in tumours) or by directly reshaping protein function.
+
+The clearest example of the latter was collagen - the most abundant protein in the animal body, built almost entirely from a repeated Gly-X-Y motif that allows it to form its characteristic triple helix - the same tandem-repeat architecture that also makes it prone to a long list of hereditary diseases once the repeat is disrupted. It was this example, combined with her later point that viral proteins bearing TRs are enriched for capsid-formation and host-receptor-attachment functions, that prompted the question I raised during her talk: do the collagen-like surface fibrils described on some giant viruses (nucleocytoviruses) serve the same TR-dependent, adhesive role that collagen does in animals?
+
+The question turned into a genuine rabbit hole. With an introduction from Prof. Makałowski, I wrote to Prof. Anisimova after the lecture, and in searching for an answer found a 2023 review, Aquino et al., \textit{„Surface fibrils on the particles of nucleocytoviruses: A review”} (\textit{Experimental Biology and Medicine} 248(22):2045-2052), which confirmed that these virus-encoded, collagen-like fibrils likely do serve an adhesion function - just as we had hypothesized during the lecture. I sent her the reference and, since I am close to finishing my Master's, also asked - fairly directly - about PhD opportunities in her group. Her group, it turned out, had just filled two PhD positions and would not be looking for new ones for a year or two; but she took the question seriously and pointed me toward the Swiss Institute of Bioinformatics' job portal, where her own group's future openings, alongside many others across the country, get posted.
+
+Nothing about a giant-virus PhD has come of this exchange - not yet - but I think the exchange itself deserves a place in this essay, independent of its outcome. Being able, as a Master's student, to ask a leading researcher a real scientific question in front of her own slide, and then to keep that conversation going by e-mail weeks later, is not something an ordinary syllabus usually offers. I would count the fact that this module makes that kind of contact possible - not only the lecture content itself - among its most valuable features.
+
+\section*{Conclusion}
+
+Frith's lecture taught me to be suspicious of answers that sound authoritative but have not been shown to be true - including his own, until I checked. Anisimova's taught me that a five-minute question, asked in the room while the relevant slide is still on screen, can turn into a real scientific correspondence and a concrete piece of career advice. Both lessons, I think, say more about what Expert Lectures is really for than either lecture's biological content does on its own - and, fittingly, both lessons are about repeats: one about not being statistically fooled by them, the other about an evolutionary process that keeps creating them, and both mattering because I got to ask about them, out loud, of the people who study them.
+
+\end{document}
